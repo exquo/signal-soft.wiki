@@ -1,0 +1,498 @@
+= Software list
+:table-caption!:
+:toc:
+
+A list of third-party libraries and clients for the Signal messenger.
+
+See the https://github.com/exquo/signal-soft#which[diagram] for how the software components connect with each other.
+
+
+== Libraries
+
+Software used by other software.
+
+=== Official
+
+See also <<Notes on the official libraries>> below.
+
+[cols=".^h,.^2,.^"]
+|===
+//^|Library ^|Notes ^|Used by
+|Library |Notes |Used by
+
+|
+[[libprotocol]]
+https://github.com/signalapp/libsignal-protocol-c[libsignal-protocol-c] +
+https://github.com/signalapp/libsignal-protocol-java[libsignal-protocol-java] +
+https://github.com/signalapp/libsignal-protocol-javascript[libsignal-protocol-javascript]
+|Signal protocol libraries +
+//See note on protocol vs service <<below>>.
+|
+
+|
+[[libservice]]
+https://github.com/signalapp/libsignal-service-java[libsignal-service-java]
+|
+Signal service library
+|
+<<Signal-Android>>
+
+|
+[[libclient]]
+https://github.com/signalapp/libsignal-client[libsignal-client]
+|
+"Platform-agnostic APIs useful for Signal client apps" +
+"Use outside of Signal is unsupported."
+|
+<<Signal-Android>> +
+<<Singal-iOS>> +
+<<Signal-Desktop>>
+|===
+
+
+
+=== Unofficial
+
+[cols=".^h,.^3,.^"]
+|===
+|Library |Notes |Used by
+
+|
+[[libservice-fork]]
+https://github.com/Turasa/libsignal-service-java[libsignal-service-java (fork)]
+|
+"This fork allows using the Signal servers without GCM and provides provisioning, i.e. linking devices, and some bugfixes."
+|
+<<signal-cli>> +
+<<signald>>
+
+|
+[[signal-cli]]
+https://github.com/AsamK/signal-cli[signal-cli]
+|
+"signal-cli provides a commandline and dbus interface for signalapp/libsignal-service-java" +
+Uses <<libservice-fork,libsignal-service-java (fork)>>. +
+//https://github.com/AsamK/signal-cli/wiki/Feature-Matrix[Feature matrix].
+|
+List on https://github.com/AsamK/signal-cli/wiki[project's wiki]. +
+Some others: https://github.com/kbin76/signal-cli-python-api[python-api], https://github.com/bbernhard/signal-cli-rest-api[rest-api].
+
+|
+[[signald]]
+https://gitlab.com/signald/signald[signald]
+|
+"signald is a daemon that facilitates communication over Signal"  +
+Uses <<libservice-fork,libsignal-service-java (fork)>>. Initially was forked from <<signal-cli>>. +
+Uses unix sockets to communicate with the daemon, rather than dbus like <<signal-cli>>. +
+https://finn.io/2018/09/27/Signald/[Author's post] about starting the project.
+|
+List in project's https://gitlab.com/signald/signald/-/blob/main/README.md#Clients[readme]. +
+Includes: https://pypi.org/project/pysignald/[python] and https://gitlab.com/signald/signald-go[go] binding, and a https://signald.org/signaldctl[CLI].
+
+|
+[[golang-textsecure]]
+https://github.com/signal-golang/textsecure[golang-textsecure]
+|
+"TextSecure library and command line test client for Go" +
+A rewrite of signal protocol and service libraries in Go.
+|
+<<axolotl>>
+
+//.<|
+|
+[[rust-libs]]
+https://github.com/Michael-F-Bryan/libsignal-protocol-rs[libsignal-protocol-rs] +
+// +
+https://github.com/Michael-F-Bryan/libsignal-service-rs[libsignal-service-rs] +
+// +
+https://github.com/whisperfish/presage[presage]
+//.<|
+|
+//"A Rust interface to the <<libprotocol,Signal Protocol>>." +
+//"A Rust version of the <<libservice,libsignal-service-java>> library for communicating with Signal servers." +
+"A high-level library to write a client for the Signal Messenger written in Rust." +
+//"This intends to be a high-level library to build bot and clients for Signal using <<libsignal-service-rs>> and <<libsignal-protocol-rs>>."
+// +
+See <<Notes on the unofficial rust libraries>>.
+|
+<<whisperfish>> +
+<<gurk>>
+
+|
+[[dotnet]]
+https://github.com/signal-csharp/libsignal-service-dotnet[libsignal-service-dotnet]
+|
+"An unofficial .NET Standard library for communicating via Signal."
+|
+<<Signal-Windows>>
+
+|
+[[axc]]
+https://github.com/gkdr/axc[axc]
+|
+"Client lib for libsignal-protocol-c. Implements the necessary interfaces using gcrypt and SQLite."
+|
+
+|===
+
+
+==== Others
+
+.Projects that are no longer maintained or are of more specialized use. (click to show)
+[%collapsible]
+====
+
+[cols=".^h,.^4"]
+|===
+//|Library |Notes |Used by
+|Library |Notes
+
+|
+https://github.com/ForstaLabs/libsignal-node[libsignal-node]
+|
+"Signal protocol implementation for Node.js based on <<libprotocol,libsignal-protocol-javascript>>."
+
+|
+https://github.com/throneless-tech/libsignal-service-javascript[libsignal-service-javascript]
+|
+"A javascript library for basic interaction with the Signal messaging service, adapted from <<Signal-Desktop>>."
+
+|
+https://github.com/elsehow/signal-protocol[
+libsignal-protocol-javascript (fork)]
+|
+"This repository is forked from WhisperSystem's own libsignal-protocol-javascript by @liliakai, modified to support node and the browser."
+"THIS MODULE IS DEPRICATED"
+
+|
+https://github.com/Turakar/signal4j[signal4j]
+|
+"A facade to make using the libsignal-service easy"
+
+|===
+
+====
+
+
+== Dedicated clients
+End-user messenger interfaces.
+
+=== Official
+
+[cols=".^h,.^3,.^"]
+|===
+|Client |Notes |Uses
+
+|
+[[Signal-Android]]
+https://github.com/signalapp/Signal-Android[Signal-Android]
+|
+The official android client.
+|
+<<libservice,libsignal-service-java>> +
+<<libclient,libsignal-client>>
+
+|
+[[Signal-iOS]]
+https://github.com/signalapp/Signal-iOS[Signal-iOS]
+|
+The official iOS client.
+|
+<<libclient,libsignal-client>> +
+//(?) <<libprotocol,libsignal-protocol-c>>
+
+|
+[[Signal-Desktop]]
+https://github.com/signalapp/Signal-Desktop[Signal-Desktop]
+|
+"Signal Desktop is an Electron application that links with Signal on Android or iOS."  +
+See <<Notes on Signal-Desktop>>.
+|
+<<libclient,libsignal-client>>
+//(used to?) [libsignal-protocol-javascript](#libsignal-protocol)
+
+|===
+
+=== Unofficial
+
+[cols=".^h,.^3,.^"]
+|===
+|Client |Notes |Uses
+
+|
+[[axolotl]]
+https://github.com/nanu-c/axolotl[axolotl]
+|
+"Axolotl is a complete cross-platform Signal client, compatible with the Ubuntu Phone and more." +
+"It is built upon the go <<golang-textsecure,textsecure package>> and a Vue frontend that runs in an electron/qml WebEngineView container."
+|
+<<golang-textsecure>>
+
+|
+[[whisperfish]]
+https://gitlab.com/whisperfish/whisperfish[whisperfish]
+|
+"Signal client for Sailfish OS" +
+https://gitlab.com/whisperfish/whisperfish/-/wikis/home#notably-unimplemented-features[Features list].
+|
+<<rust-libs>>
+
+|
+[[Signal-Windows]]
+https://github.com/signal-csharp/Signal-Windows[Signal-Windows]
+|
+"Unofficial Signal client for the Universal Windows Platform"
+|
+<<dotnet,libsignal-service-dotnet>>
+
+
+|
+[[Pyre-Qt]]
+https://git.callpipe.com/pyre/pyre-qt[Pyre-Qt]
+|
+"Pyre-Qt is a desktop GUI for signald, an unofficial Signal daemon."
+|
+<<signald>>
+
+|===
+
+==== TUI / terminal clients
+
+[cols=".^h,.^3,.^"]
+|===
+|Client |Notes |Uses
+
+|
+[[scli]]
+https://github.com/isamert/scli[scli]
+|
+"scli is a simple terminal user interface for Signal. It uses <<signal-cli>> and urwid."
+|
+<<signal-cli>>
+
+|
+[[siggo]]
+https://github.com/derricw/siggo[siggo]
+|
+"A terminal gui for signal-cli, written in Go."
+|
+<<signal-cli>>
+
+|
+[[gurk]]
+https://github.com/boxdot/gurk-rs[gurk]
+|
+"Signal Messenger client for terminal"
+|
+[.line-through]#<<signal-cli>># +
+<<rust-libs>>
+
+|
+[[signal-curses]]
+https://github.com/jwoglom/signal-curses[signal-curses]
+|
+"Curses-backed terminal interface for Signal using signal-cli and npyscreen."
+|
+<<signal-cli>>
+
+|===
+
+
+== Bridges
+Multi-protocol interfaces (aka "gateways") that can be used in many clients / front-ends / chat programs.
+
+
+=== https://matrix.org[matrix]
+
+[cols=".^h,.^3,.^"]
+|===
+|Bridge |Notes |Uses
+
+|
+[[mautrix-signal]]
+https://github.com/tulir/mautrix-signal[mautrix-signal]
+|
+"A Matrix-Signal puppeting bridge" +
+https://github.com/tulir/mautrix-signal/blob/master/ROADMAP.md[Features & roadmap]
+|
+<<signald>>
+
+|===
+
+.Older projects (click to show)
+[%collapsible]
+====
+
+- https://github.com/turt2live/matrix-wishlist
+- https://github.com/matrix-hacks/matrix-puppet-signal
+- (Also): through one of <<libpurple>> bridges and https://github.com/matrix-org/purple-matrix[matrix's `libpurple` plugin]
+
+====
+
+=== https://developer.pidgin.im/wiki/WhatIsLibpurple[libpurple / Pidgin]
+
+[cols=".^h,.^3,.^"]
+|===
+|Bridge |Notes |Uses
+
+|
+[[libpurple-signald]]
+https://github.com/hoehermann/libpurple-signald[libpurple-signald]
+|
+"A libpurple/Pidgin plugin for signald (signal, formerly textsecure)."
+|
+<<signald>>
+
+|
+[[purple-signal]]
+https://github.com/hoehermann/purple-signal[purple-signal]
+|
+"A libpurple/Pidgin plugin for signal (formerly textsecure). Using modified parts of <<signal-cli>>"
+|
+<<signal-cli>>
+
+
+|===
+
+
+=== https://xmpp.org[XMPP / jabber]
+
+[cols=".^h,.^3,.^"]
+|===
+|Bridge |Notes |Uses
+
+|
+[[slidge]]
+https://gitlab.com/nicocool84/slidge[slidge]
+|
+"Pythonic XMPP gateways"
+|
+<<signald>>
+
+|
+https://gitlab.com/nicocool84/spectrum2_signald[spectrum2_signald]
+|
+"An XMPP/signal gateway." +
+"WARNING: I have stopped working on this project and instead concentrated my efforts on <<slidge>>"
+|
+<<signald>>
+
+|===
+
+==== Protocol only
+The signal _protocol_ is implemented in the official <<OMEMO,XMPP extension (OMEMO)>>. It does not talk to the signal network.
+
+//.See also
+//- https://github.com/AsamK/signal-cli/issues/42[Feature request] for <<signal-cli>>.
+
+
+=== IRC
+==== Through BitlBee
+https://www.bitlbee.org[BitlBee] gateway allows to connect any pidgin / libpurple plugin to IRC.
+Bridging with signal is possible through <<libpurple-signald>>.
+https://blog.b-ark.ca/2020/06/21/taking-control-of-chat.html#signal[One blog post] with an example of such usage.
+
+.See also
+- https://github.com/signalapp/Signal-Desktop/issues/3456[Feature request] on <<signal-desktop>> issue tracker.
+- https://github.com/asafonov/signal-irc
+	"IRC to Signal gateway"
+- https://github.com/poppyschmo/znc-signal
+	"An experimental ZNC module bringing Signal to IRC"
+
+
+=== SMS
+
+[cols=".^h,.^3,.^"]
+|===
+|Bridge |Notes |Uses
+
+|
+https://github.com/Craeckie/SMSGateway[SMSGateway]
+|
+"Forwards messages via SMS from and to instant messengers (Telegram, Signal,..) "
+|
+<<signal-cli>>
+
+|===
+
+
+== Plugins
+Plugins for specific chat programs.
+
+=== https://weechat.org[WeeChat]
+
+[cols=".^h,.^3,.^"]
+|===
+|Plugin |Notes |Uses
+
+|
+https://github.com/thefinn93/signal-weechat[signal-weechat]
+|
+Signal plugin for https://weechat.org[WeeChat].
+|
+<<signald>>
+
+|===
+
+
+== Other software
+
+=== Protocol only
+
+Software that makes use of the signal protocol, but does not use signal network.
+
+[[OMEMO]]
+https://xmpp.org/extensions/xep-0114.html[XMPP extension for axolotl protocol (OMEMO)]::
+Official specs for 'communication between servers and "external" components over the Jabber network'
+
+https://matrix.org/docs/projects/other/olm[Matrix's Olm/Megolm]::
+"An implementation of the Double Ratchet cryptographic ratchet in C++"
+
+https://github.com/SilenceIM/Silence[Silence]::
+"A fork of Signal with only SMS/MMS encryption."
+
+https://github.com/MaladaN/MaladaN-Messenger-Client[MaladaN]::
+"An end to end encrypted Messenger that uses the signal protocol over the I2P network"
+
+=== Bots
+Numerous. Some listed in
+
+- https://github.com/AsamK/signal-cli/wiki[signal-cli's wiki]
+- https://gitlab.com/signald/signald/-/blob/main/README.md#Clients[signald's readme]
+
+
+== Notes
+
+=== Notes on the official libraries
+
+"Protocol" libraries implement only the signal protocol, including the double-ratchet encryption algorithm. They are more low-level than the "service" libraries, which have additional functionality to communicate with the https://github.com/signalapp/Signal-Server[signal servers]. +
+See also: https://signal.org/docs[official documentation] for the description of the protocol.
+
+The official libraries are currently being consolidated in <<libclient>> (see https://github.com/signalapp/libsignal-client/issues/152#issuecomment-767799313).
+
+A discussion of the new libraries architecture with a comment from the main developer:
+
+> ".. we went with a three-layer system for libsignal-client, where the “top” layer is the Java, Swift, and TypeScript interfaces; the “bottom” layer is the Rust implementation; and the “middle” layer defines “bridge” functions in Rust that can be called from the top layer."
+	https://community.signalusers.org/t/libsignal-client/28889/6
+
+
+=== Notes on the unofficial rust libraries
+These libraries now mostly duplicate the official <<libclient,libsignal-client>> (see related https://community.signalusers.org/t/lets-join-forces-deduplicating-ios-android-node-code-into-libsignal-client/31667[discussion]):
+
+> "libsignal-protocol-rs was finished a few weeks before Signal launched their signal-client replacement." +
+	https://github.com/Michael-F-Bryan/libsignal-service-rs/issues/72#issuecomment-817810483
+
+
+=== Notes on Signal-Desktop
+Official builds provided for: Windows, Mac and debian-based Linux (x64 processor).
+
+"To use the Signal desktop app, Signal must first be installed on your phone."
+
+==== Signal-Destkop ports
+There are unofficial ports of Signal-Desktop to other platforms and packaging methods, that do not modify the original source code:
+
+- https://flathub.org/apps/details/org.signal.Signal[flatpak]
+- https://snapcraft.io/signal-desktop[snap]
+- https://archlinux.org/packages/community/x86_64/signal-desktop/[ArchLinux package]
+- Docker: https://github.com/joshbressers/docker-signal[1], https://github.com/ksylvan/docker-signal[2]
+
