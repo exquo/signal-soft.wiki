@@ -1,3 +1,4 @@
+
 = Software list
 :table-caption!:
 :toc:
@@ -245,6 +246,15 @@ https://github.com/signal-csharp/Signal-Windows[Signal-Windows]
 |
 <<dotnet,libsignal-service-dotnet>>
 
+|===
+
+
+.Unmaintained (click to show)
+[%collapsible]
+====
+
+[cols=".^h,.^3,.^"]
+|===
 
 |
 [[Pyre-Qt]]
@@ -255,6 +265,9 @@ https://git.callpipe.com/pyre/pyre-qt[Pyre-Qt]
 <<signald>>
 
 |===
+
+====
+
 
 ==== TUI / terminal clients
 
@@ -287,6 +300,16 @@ https://github.com/boxdot/gurk-rs[gurk]
 [.line-through]#<<signal-cli>># +
 <<rust-libs>>
 
+|===
+
+
+.Unmaintained (click to show)
+[%collapsible]
+====
+
+[cols=".^h,.^3,.^"]
+|===
+
 |
 [[signal-curses]]
 https://github.com/jwoglom/signal-curses[signal-curses]
@@ -296,6 +319,8 @@ https://github.com/jwoglom/signal-curses[signal-curses]
 <<signal-cli>>
 
 |===
+
+====
 
 
 == Bridges
