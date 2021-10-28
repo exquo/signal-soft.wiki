@@ -493,7 +493,7 @@ Numerous. Some listed in
 "Protocol" libraries implement only the signal protocol, including the double-ratchet encryption algorithm. They are more low-level than the "service" libraries, which have additional functionality to communicate with the https://github.com/signalapp/Signal-Server[signal servers]. +
 See also: https://signal.org/docs[official documentation] for the description of the protocol.
 
-The official libraries are currently being consolidated in <<libclient,libsignal-client>> (see https://github.com/signalapp/libsignal-client/issues/152#issuecomment-767799313[libsignal-client#152]).
+The official libraries are currently being consolidated in <<libclient,libsignal-client>> (see https://github.com/signalapp/libsignal-client/issues/152#issuecomment-767799313[libsignal-client#152] and https://github.com/signalapp/libsignal-client/pull/392[libsignal-client#392]).
 
 A discussion of the new libraries architecture with a comment from the main developer:
 
