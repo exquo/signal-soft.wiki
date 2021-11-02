@@ -22,10 +22,14 @@
 	- https://forum.pine64.org/showthread.php?tid=13610
 - https://www.reddit.com/r/signal/?f=flair_name%3A%22Third-Party%20Utility%22
 
+### Descriptions of unofficial clients setups
+
+-	https://blog.b-ark.ca/2020/06/21/taking-control-of-chat.html#signal  
+	Bridging Signal to IRC clients
+
+#### Signal-desktop without a mobile phone
+- https://ctrl.alt.coop/en/post/signal-without-a-smartphone/
+- https://github.com/AsamK/signal-cli/wiki/Quickstart#user-content-use-signal-cli-to-register-an-account-without-a-phone-and-link-with-signal-desktop
 
 ### Official protocol documentation
 https://signal.org/docs/
-
-
-
- 
