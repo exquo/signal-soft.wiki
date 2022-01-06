@@ -367,6 +367,13 @@ https://github.com/tulir/mautrix-signal/blob/master/ROADMAP.md[Features & roadma
 |
 <<signald>>
 
+|
+https://gitlab.com/samuelnorbury2/matrix-signal-non-puppeting-bridge[matrix-signal-non-puppeting-bridge]
+|
+"A matrix-signal bridge that doesn't require your own a matrix Homeserver" +
+|
+<<signald>>
+
 |===
 
 .Older projects (click to show)
