@@ -117,7 +117,8 @@ https://github.com/whisperfish/presage[presage]
 See <<Notes on the unofficial rust libraries>>.
 |
 <<whisperfish>> +
-<<gurk>>
+<<gurk>> +
+<<signal-rs>>
 
 |
 [[dotnet]]
@@ -254,6 +255,14 @@ https://github.com/signal-csharp/Signal-Windows[Signal-Windows]
 |
 <<dotnet,libsignal-service-dotnet>>
 
+|
+[[signal-rs]]
+https://git.sr.ht/~nicohman/signal-rs[signal-rs]
+|
+"A Rust-based signal app with a QML/Kirigami frontend"
+|
+<<rust-libs,presage>>
+
 |===
 
 
@@ -314,8 +323,7 @@ https://github.com/boxdot/gurk-rs[gurk]
 |
 "Signal Messenger client for terminal"
 |
-[.line-through]#<<signal-cli>># +
-<<rust-libs>>
+<<rust-libs,presage>>
 
 |===
 
