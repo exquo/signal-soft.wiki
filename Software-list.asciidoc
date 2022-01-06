@@ -171,6 +171,7 @@ https://github.com/Turakar/signal4j[signal4j]
 "A facade to make using the libsignal-service easy"
 
 |
+[[janimo-textsecure]]
 https://github.com/janimo/textsecure[janimo/textsecure]
 |
 "TextSecure library and command line test client for Go" +
@@ -270,6 +271,15 @@ https://git.callpipe.com/pyre/pyre-qt[Pyre-Qt]
 "Pyre-Qt is a desktop GUI for signald, an unofficial Signal daemon."
 |
 <<signald>>
+
+|
+https://github.com/janimo/textsecure-qml[janimo/textsecure-qml]
+|
+"TextSecure client for the Ubuntu Phone" +
+Continued in <<axolotl>>.
+|
+<<janimo-textsecure>>
+
 
 |===
 
