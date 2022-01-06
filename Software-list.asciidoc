@@ -170,6 +170,13 @@ https://github.com/Turakar/signal4j[signal4j]
 |
 "A facade to make using the libsignal-service easy"
 
+|
+https://github.com/janimo/textsecure[janimo/textsecure]
+|
+"TextSecure library and command line test client for Go" +
+Used as a basis for / continued in: <<golang-textsecure>>.
+
+
 |===
 
 ====
