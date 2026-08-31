@@ -90,15 +90,6 @@ https://finn.io/2018/09/27/Signald/[Author's post] about starting the project.
 List in project's https://gitlab.com/signald/signald/-/blob/main/README.md#Clients[readme]. +
 Includes: https://pypi.org/project/pysignald/[python] and https://gitlab.com/signald/signald-go[go] binding, and a https://signald.org/signaldctl[CLI].
 
-|
-[[golang-textsecure]]
-https://github.com/signal-golang/textsecure[golang-textsecure]
-|
-"TextSecure library and command line test client for Go" +
-A rewrite of signal protocol and service libraries in Go.
-|
-<<axolotl>>
-
 //.<|
 |
 [[rust-libs]]
@@ -178,6 +169,15 @@ https://github.com/janimo/textsecure[janimo/textsecure]
 "TextSecure library and command line test client for Go" +
 Used as a basis for / continued in: <<golang-textsecure>>.
 
+|
+[[golang-textsecure]]
+https://github.com/signal-golang/textsecure[golang-textsecure]
+|
+"TextSecure library and command line test client for Go" +
+A rewrite of signal protocol and service libraries in Go.
+|
+<<axolotl>>
+
 
 |===
 
@@ -234,7 +234,7 @@ See <<Notes on Signal-Desktop>>.
 https://github.com/nanu-c/axolotl[axolotl]
 |
 "Axolotl is a complete cross-platform Signal client, compatible with the Ubuntu Phone and more." +
-"It is built upon the go <<golang-textsecure,textsecure package>> and a Vue frontend that runs in an electron/qml WebEngineView container."
+Project repo archived.
 |
 <<golang-textsecure>>
 
