@@ -247,22 +247,6 @@ https://gitlab.com/whisperfish/whisperfish/-/wikis/home#notably-unimplemented-fe
 |
 <<rust-libs>>
 
-|
-[[Signal-Windows]]
-https://github.com/signal-csharp/Signal-Windows[Signal-Windows]
-|
-"Unofficial Signal client for the Universal Windows Platform"
-|
-<<dotnet,libsignal-service-dotnet>>
-
-|
-[[signal-rs]]
-https://git.sr.ht/~nicohman/signal-rs[signal-rs]
-|
-"A Rust-based signal app with a QML/Kirigami frontend"
-|
-<<rust-libs,presage>>
-
 |===
 
 
@@ -289,6 +273,22 @@ Continued in <<axolotl>>.
 |
 <<janimo-textsecure>>
 
+|
+[[Signal-Windows]]
+https://github.com/signal-csharp/Signal-Windows[Signal-Windows]
+|
+"Unofficial Signal client for the Universal Windows Platform"
+|
+<<dotnet,libsignal-service-dotnet>>
+
+|
+[[signal-rs]]
+https://git.sr.ht/~nicohman/signal-rs[signal-rs]
+|
+"A Rust-based signal app with a QML/Kirigami frontend"
+|
+<<rust-libs,presage>>
+
 
 |===
 
@@ -310,20 +310,21 @@ https://github.com/isamert/scli[scli]
 <<signal-cli>>
 
 |
-[[siggo]]
-https://github.com/derricw/siggo[siggo]
-|
-"A terminal gui for signal-cli, written in Go."
-|
-<<signal-cli>>
-
-|
 [[gurk]]
 https://github.com/boxdot/gurk-rs[gurk]
 |
 "Signal Messenger client for terminal"
 |
 <<rust-libs,presage>>
+
+|
+https://github.com/johnsideserf/siggy[siggy]
+|
+"A terminal-based Signal messenger client with an IRC aesthetic." +
+N.B. AI is heavily used in this program's development.
+|
+<<signal-cli>> +
+<<rust-libs,presage>> (https://github.com/johnsideserf/siggy/issues/635[planned])
 
 |===
 
@@ -340,6 +341,14 @@ https://github.com/boxdot/gurk-rs[gurk]
 https://github.com/jwoglom/signal-curses[signal-curses]
 |
 "Curses-backed terminal interface for Signal using signal-cli and npyscreen."
+|
+<<signal-cli>>
+
+|
+[[siggo]]
+https://github.com/derricw/siggo[siggo]
+|
+"A terminal gui for signal-cli, written in Go."
 |
 <<signal-cli>>
 
@@ -512,7 +521,7 @@ https://github.com/MaladaN/MaladaN-Messenger-Client[MaladaN]::
 "An end to end encrypted Messenger that uses the signal protocol over the I2P network"
 
 === Bots
-Numerous. Some listed in
+Many listed in:
 
 - https://github.com/AsamK/signal-cli/wiki[signal-cli's wiki]
 - https://gitlab.com/signald/signald/-/blob/main/README.md#Clients[signald's readme]
